@@ -212,7 +212,8 @@ makeSentenceWidget w state = vBox . fst . makeSentenceWidget' 0 0
 
 wrapStringWithPadding :: Int -> Int -> String -> ([Widget Name], Int, Bool)
 wrapStringWithPadding padding w s
-  | null (words s) = ([str ""], padding, True)
+  | null s = ([str ""], padding, True)
+  | null (words s) = ([str s], padding + textWidth s, True)
   | otherwise = if textWidth (head (words s)) < w - padding then
     let startsWithSpace = head s == ' '
         s' = if startsWithSpace then " " <> replicate padding 'X' <> tail s else replicate padding 'X' ++ s
